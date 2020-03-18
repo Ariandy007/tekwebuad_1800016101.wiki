@@ -54,4 +54,3 @@ node index.js
 Buka browser dan masuklah ke alamat http://127.0.0.1:9001 atau http://localhost:9001, berikut adalah hasil tampilannya :
 
  ![05-Node-servis](https://user-images.githubusercontent.com/62317785/76936374-72443300-6925-11ea-82ac-da289812ed9e.png)
-ika seperti demikian.
