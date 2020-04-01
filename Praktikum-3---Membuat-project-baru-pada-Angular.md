@@ -1,11 +1,10 @@
 Membuat project pada Angular
 
 **1. Siapkan Tools yang dibutuhkan**
-Ada beberapa tools yang di perlukan sebelum memulai untuk membuat project baru Angular, disini saya anggap sudah pada membuat API untuk beck end nya ya, karna disini tidak akan dibahas lagi.
+Ada beberapa tools yang di perlukan sebelum memulai untuk membuat project baru Angular, 
 Beberapa tools yang dibutuhkan untuk membuat project Angular yaitu:
 1. Telah menginstall Node.js dan NPM
-2. Telah membuat REST API
-3. Text Editor (Visual Studio Code) atau yang lain boleh
+2. Text Editor (Visual Studio Code) atau yang lain boleh
 
 **2. Langkah-langkah Membuat Project Baru**
 Langkah-langkahnya yaitu:
