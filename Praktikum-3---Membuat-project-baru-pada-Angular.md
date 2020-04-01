@@ -1,6 +1,7 @@
-Membuat project pada Angular
+******Membuat project pada Angular******
 
 **1. Siapkan Tools yang dibutuhkan**
+
 Ada beberapa tools yang di perlukan sebelum memulai untuk membuat project baru Angular, 
 Beberapa tools yang dibutuhkan untuk membuat project Angular yaitu:
 1. Telah menginstall Node.js dan NPM
