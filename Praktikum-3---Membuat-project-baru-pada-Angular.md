@@ -7,8 +7,10 @@ Beberapa tools yang dibutuhkan untuk membuat project Angular yaitu:
 1. Telah menginstall Node.js dan NPM
 2. Text Editor (Visual Studio Code) atau yang lain boleh
 
-**2. Langkah-langkah Membuat Project Baru**
+******2. Langkah-langkah Membuat Project Baru******
+
 Langkah-langkahnya yaitu:
+
 1. Buka Visual Studio Code dan Buatlah 1 folder baru yang akan digunakan untuk menyimpak project Angular kita. Kemudian untuk membuat new project buka terminal pada Visual Studio Code dan jalankan command berikut :
 
 _ng new angularnodejs_
