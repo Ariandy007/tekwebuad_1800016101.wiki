@@ -20,7 +20,7 @@ _ng new angularnodejs_
 Kemudian Enter, tunggu beberapa menit karna proses penginstallan mungkin membutuhkan waktu beberapa menit. Disini saya menyiman project ini dalam direktory /Documents dan dengan nama AngularNodejs. Ketika ada message "would you like to add angular routing ? pilih yes , dan ketika ada pilihan stysheet format pilih saja css yang sudah familar.
 Setelah selesai maka akan muncul tampilan success pada terminal.
 
-<img width="480" alt="2" src="https://user-images.githubusercontent.com/62317785/78162924-ca288100-7471-11ea-8dc9-14719ffb631b.PNG">
+<img width="705" alt="7" src="https://user-images.githubusercontent.com/62317785/78165246-3d7fc200-7475-11ea-84fe-0fa776b01e92.PNG">
 
 2. Selanjutnya coba jalankan project baru kita, pertama pindah ke dir angular node js dan jalankan dengan command ng serve
 
