@@ -50,8 +50,35 @@ ng --version
 
 <img width="565" alt="4  versi angular" src="https://user-images.githubusercontent.com/62317785/79380786-21a71080-7f8b-11ea-8af2-7d938abec3ee.PNG">
 
+
 **Membuat Aplikasi Angular**
 Sistem Anda siap untuk membangun Aplikasi Angular. Perintah berikut akan membuat aplikasi Angular dengan nama hello-angular.
 
 ng new buku-alamat
 Dengan perintah ini akan membuat direktori dengan nama project Anda dan membuat semua file di bawahnya. Perintah ini juga menginstal semua libraries yang diperlukan dalam direktori tempat project tersimpan. Pada pembuatan yang berhasil, Anda akan melihat pesan di bawah ini di layar.
+
+...
+...
+added 1011 packages from 1041 contributors and audited 19005 packages in 55.774s
+found 0 vulnerabilities
+
+    Successfully initialized git.
+
+**Menjalankan Aplikasi Angular**
+Aplikasi Angular dasar Anda siap untuk dijalankan. Ubah ke direktori buku-alamat dan jalankan aplikasi Angular Anda menggunakan perintah ng serve.
+
+cd buku-alamat
+ng serve
+
+<img width="383" alt="6  instal material" src="https://user-images.githubusercontent.com/62317785/79381636-79924700-7f8c-11ea-9930-234e829430f9.PNG">
+
+Anda dapat mengakses aplikasi angular Anda di localhost port 4200, Yang merupakan host dan port default yang digunakan oleh aplikasi Angular.
+
+  http://localhost:4200
+
+<img width="960" alt="5  buku alamat" src="https://user-images.githubusercontent.com/62317785/79381724-a0507d80-7f8c-11ea-906d-df81ed149cfa.PNG">
+
+Anda dapat mengubah host dan port untuk menjalankan aplikasi Angular dengan memberikan argumen –host dan –port pada command line.
+
+ng serve --host 0.0.0.0 --port 8080
+Alamat IP 0.0.0.0 listens pada semua interface dan dapat diakses secara publik.
