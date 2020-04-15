@@ -82,3 +82,41 @@ Anda dapat mengubah host dan port untuk menjalankan aplikasi Angular dengan memb
 
 ng serve --host 0.0.0.0 --port 8080
 Alamat IP 0.0.0.0 listens pada semua interface dan dapat diakses secara publik.
+
+
+**Memasang Template**
+
+Secara default Angular tidak menyedikan template yang memungkinkan bagi pengembang untuk membuat desain user interface dengan mudah. Angular hanya menyediakan arsitektur utama. Namun pengembang dapat menggabungkan sistem Angular dengan beberapa framework user interface seperti Material Desain, Bootstrap, Uikit, maupun Onsen.
+
+Pada poject kali ini kita akan menggunakan Material Desain sebagai framework UI. Material Desain (MD) merupakan framework UI yang dibangun oleh Google untuk memudahkan pengembang membuat desain UI. Pengembang tidak perlu lagi membuat CSS untuk membuat aspek-aspek dasar UI seperti Button, Card, Navbar, Dialog, dll.
+
+ng add @angular/material
+
+<img width="383" alt="6  instal material" src="https://user-images.githubusercontent.com/62317785/79382042-1e148900-7f8d-11ea-8c1c-7e66094805ac.PNG"
+
+MD memberikan pilihan untuk tema yang akan digunakan. MD memberikan 4 pilihan tema yang dapat kita pilih. Selain pilihan tema, MD juga menyediakan pilihan untuk memasukkan library untuk animasi.
+
+**Menerapkan Template dalam Aplikasi**
+Sekarang kita akan memasang beberapa komponen UI kedalam aplikasi dengan langkah berikut ini:
+
+1.Memasukkan modul komponen Material Desain kedalam modul app.module.ts
+Buka file app.module.ts dan import modul maerial desain seperti pada kode program berikut:
+
+<img width="608" alt="ssss" src="https://user-images.githubusercontent.com/62317785/79382383-9e3aee80-7f8d-11ea-8d17-da9991d34ca6.PNG">
+
+2.Memasukkan komponen desain pada app.component.html
+Modul Toolbar sudah dimasukkan pada tahap pertama. Selanjutnya adalah memasukkan komponen MD kedalam file app.component.html. Hapus semua yang ada pada file tersebut dan ganti dengan komponen toolbar dibawah ini:
+
+<img width="628" alt="11  menambahkan app componen html" src="https://user-images.githubusercontent.com/62317785/79382509-d04c5080-7f8d-11ea-9764-ab9be784774f.PNG">
+
+Gambar di atas adalah hasil setelah melakukan dua langkah penerapan komponen desain.Dua langkah tersebut merupakan posedur umum untuk memasukkan komponen kedalam desain aplikasi yang akan dibuat. Selebihnya Anda dapat memasukkan komponen sesuai dengan kebutuhan dengan melihat referensi di situs resmi Material Desain untuk Angular (http://material.angular.io).
+
+**Membuat Desain UI**
+
+Alur aktivitas yang akan kita buat adalah sebagai berikut:
+
+1.Pengguna menekan tombol Tambah Alamat untuk membuat alamat baru kemudian sistem membuka dialog yang berisi formulir data alamat.
+2.Setiap daftar alamat berisi 3 menu yaitu DETAIL, EDIT, dan DELETE. Menu detail akan membuka dialog detail alamat. Menu Edit akan membuka dialog edit data. Menu delete akan membuka dialog konfirmasi penghapusan data.
+
+**Membuat Toolbar**
+
