@@ -120,3 +120,32 @@ Alur aktivitas yang akan kita buat adalah sebagai berikut:
 
 **Membuat Toolbar**
 
+Modul komponen toolbar sudah dimasukkan pada tahap sebelum ini. Sekarang kita akan tambahkan tombol Buat Alamat yang diletakkan pada sisi kanan Toolbar. Untuk membuatnya ikuti langkah berikut:
+
+1.Tambahkan CSS pada file app.component.css dengan kode berikut ini:
+
+<img width="359" alt="1" src="https://user-images.githubusercontent.com/62317785/79586727-b6308080-80fb-11ea-9d95-429f7d6c7c4f.PNG">
+
+2.Tambahkan modul komponen Button pada app.module.ts
+
+<img width="608" alt="2" src="https://user-images.githubusercontent.com/62317785/79587347-9ea5c780-80fc-11ea-858d-01653ce2a8c3.PNG">
+
+3.Tambahkan button pada app.component.html didalam Toolbar
+
+<img width="437" alt="3" src="https://user-images.githubusercontent.com/62317785/79587785-3f948280-80fd-11ea-92f9-8e42a028c3b8.PNG">
+
+**8. Membuat Card Daftar Alamat**
+
+Card daftar alamat digunakan untuk menampilkan data alamat. Komponen yang dugunakan adalah Card, List, Icon, dan Button.
+
+1.Memasukkan komponen Card, List, dan Icon kedalam app.module.ts
+
+<img width="620" alt="4" src="https://user-images.githubusercontent.com/62317785/79588523-4243a780-80fe-11ea-90f9-5243b1219343.PNG">
+
+2.Membuat desain card pada app.component.html. Gambar pada matListAvatar mengarah pada folder src/assets. Oleh sebab itu Anda perlu menambahkan gambar dengan nama avatar.png agar gambar tersebut muncul sebagai avatar pada list yang dibuat.
+
+<img width="512" alt="5" src="https://user-images.githubusercontent.com/62317785/79589125-2096f000-80ff-11ea-8884-73e7f35cd7d4.PNG">
+
+3. Menambahkan CSS pada app.component.css. CSS .container akan membuat tampilan card memiliki batas 100px di kanan dan kiri serta batas 50px di atas dan bawah.
+
+<img width="405" alt="6" src="https://user-images.githubusercontent.com/62317785/79589442-9d29ce80-80ff-11ea-8caa-1cd253085cee.PNG">
