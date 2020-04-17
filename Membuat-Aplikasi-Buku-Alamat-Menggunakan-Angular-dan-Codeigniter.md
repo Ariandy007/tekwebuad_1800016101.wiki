@@ -70,7 +70,7 @@ Aplikasi Angular dasar Anda siap untuk dijalankan. Ubah ke direktori buku-alamat
 cd buku-alamat
 ng serve
 
-<img width="383" alt="6  instal material" src="https://user-images.githubusercontent.com/62317785/79381636-79924700-7f8c-11ea-9930-234e829430f9.PNG">
+<img width="681" alt="7777" src="https://user-images.githubusercontent.com/62317785/79580143-c859f100-80f2-11ea-85e9-c2e1e8f83c54.PNG">
 
 Anda dapat mengakses aplikasi angular Anda di localhost port 4200, Yang merupakan host dan port default yang digunakan oleh aplikasi Angular.
 
