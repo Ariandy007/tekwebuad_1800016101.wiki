@@ -70,7 +70,8 @@ Aplikasi Angular dasar Anda siap untuk dijalankan. Ubah ke direktori buku-alamat
 cd buku-alamat
 ng serve
 
-<img width="681" alt="7777" src="https://user-images.githubusercontent.com/62317785/79580143-c859f100-80f2-11ea-85e9-c2e1e8f83c54.PNG">
+<img width="685" alt="trt" src="https://user-images.githubusercontent.com/62317785/79581631-e7f21900-80f4-11ea-93c2-a7c51baf5abb.PNG">
+
 
 Anda dapat mengakses aplikasi angular Anda di localhost port 4200, Yang merupakan host dan port default yang digunakan oleh aplikasi Angular.
 
@@ -92,7 +93,7 @@ Pada poject kali ini kita akan menggunakan Material Desain sebagai framework UI.
 
 ng add @angular/material
 
-<img width="383" alt="6  instal material" src="https://user-images.githubusercontent.com/62317785/79382042-1e148900-7f8d-11ea-8c1c-7e66094805ac.PNG"
+<img width="681" alt="7777" src="https://user-images.githubusercontent.com/62317785/79580143-c859f100-80f2-11ea-85e9-c2e1e8f83c54.PNG">
 
 MD memberikan pilihan untuk tema yang akan digunakan. MD memberikan 4 pilihan tema yang dapat kita pilih. Selain pilihan tema, MD juga menyediakan pilihan untuk memasukkan library untuk animasi.
 
