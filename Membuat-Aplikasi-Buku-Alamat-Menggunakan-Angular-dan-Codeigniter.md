@@ -241,3 +241,198 @@ Sekarang kita tinggalkan dulu aplikasi API Codeigniter. Kita akan membuat pengat
 Pertama, kita perlu untuk memasang modul HTTP pada app.module.ts seperti tampak pada kode berikut:
 
 ![a1](https://user-images.githubusercontent.com/62317785/80052677-73c8d280-8545-11ea-9ad2-862103617aa0.PNG)
+
+Berikutnya adalah membuat api.service.ts dengan menjalankan perintah berikut ini melalui terminal.
+
+ng g service api
+ 
+ output:
+ CREATE src/app/api.service.spec.ts (318 bytes)
+ CREATE src/app/api.service.ts (132 bytes)
+
+Perintah ng g service api akan menciptakan dua file yaitu api.service.spec.ts dan api.service.ts. Tuliskan kode berikut ini pada file api.service.ts.
+
+import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+@Injectable({
+  providedIn: 'root'
+})
+export class ApiService {
+
+  constructor(private http: HttpClient) { }
+}
+
+
+Selanjutnya adalah membuat fungsi pada api.service.ts. Perhatikan kode berikut:
+
+export class ApiService {
+  constructor(private http: HttpClient) { }
+  apiUrl:any='http://localhost/rest-api/index.php/api/';
+  status()
+  {
+      return this.http.get(this.apiUrl+'status');
+  }
+  }
+
+Setelah itu, memanggil data pada server melalui komponen app.component.ts. Tambahkan kode berikut ini pada file app.component.ts.
+
+![a3](https://user-images.githubusercontent.com/62317785/80053249-a921f000-8546-11ea-971a-bf4349593418.PNG)
+
+Terdapat tiga bagian kode yang harus ditambahkan pada file app.component.ts. Kode this.getData() akan dieksekusi ketika halaman tersebut ditampilkan. Kode this.getData() akan mengeksekusi fungsi getData(). Fungsi tersebut memanggil this.api yang sudah dibuat pada tahap 4. Service yang dipanggil pada fungsi tersebut adalah fungsi status() yang memanggil data dari server http://localhost/rest-api/index.php/api/status.
+
+Jalankan aplikasi Angular dan periksa halaman console pada browser. Fokus pada bagian Network dan perhatikan gambar berikut:
+
+![a4](https://user-images.githubusercontent.com/62317785/80053355-ef774f00-8546-11ea-8b24-63e7afa8d67e.png)
+Gambar diatas menunukkan bahwa permintaan data dari aplikasi Angular sudah berjalan dengan baik dan memperoleh response dari server sesuai dengan yang diharapkan.
+
+**14. Menampilkan Data Server**
+
+Menyediakan Data pada API
+Kita kembali pada aplikasi API Codeigniter. Skenario pada penyediaan data ini adalah sebagai berikut:
+
+Pertama, Membuat Mysql database. Untuk melakukan hal ini, buatlah data dummy pada Mysql database. Buka aplikasi Phpmyadmin melalui browser dengan alamat localhost/phpmyadmin. Buatlah database baru dengan nama buku_alamat.
+
+![a6](https://user-images.githubusercontent.com/62317785/80053719-c86d4d00-8547-11ea-86ba-144f3ef6bab2.png)
+
+Buatlah data sample dengan mengeksekusi kode sql berikut ini:
+
+INSERT INTO `alamat` (`id`, `nama`, `hp`, `email`, `alamat`, `kota`, `propinsi`,`kodepos`) VALUES (NULL, 'Hasanuddin', '0868393826', 'hasanudin@gmail.com', 'Jl. Kenangan No. 66 Umbulharjo', 'Yogyakarta', 'DIY','23456');
+
+Setelah itu, kita perlu menyediakan Data pada API Codeigniter agar API yang kita buat dapat membaca data yang tersimpan dalam Mysql database maka perlu dilakukan pengaturan koneksi database pada Codeigniter. Buka file pada application/config/database.php dan isikan buku_alamat pada atribut database sesuai dengan nama database yang sudah kita buat pada langkah pertama.
+
+![a7](https://user-images.githubusercontent.com/62317785/80053903-3580e280-8548-11ea-80b5-b8d027bcbcd3.PNG)
+
+Berikutnya buka file application/controllers/Api.php yang ada pada aplikasi API Codeigniter.
+
+![a8](https://user-images.githubusercontent.com/62317785/80054015-74169d00-8548-11ea-8db2-409b9280ef02.PNG)
+
+Kode diatas merupakan contoh API yang siap kita gunakan. Nama fungsi setelah tanda underscore (_) adalah metode transmisi data via HTTP. Misalnya data_get() maka itu berarti fungsi tersebut dapat diakses melalui url http://localhost/rest-api/index.php/api/data dengan metode GET. Segmen api merupakan nama file pada controller (Api.php) dan segmen data adalah nama fungsi pada class Api. Pola yang sama berlaku untuk metode HTTP POST, PUT, dan DELETE.
+
+**Menampilkan Data pada Aplikasi Angular**
+Pada tahap ini kita akan menampilkan data yang tersedia pada API pada daftar alamat yang sudah kita buat sebelumnya di aplikasi Angular. Ikuti langkah berikut:
+
+Pertama, update file api.service.ts sehingga menjadi seperti kode berikut:
+
+![a9](https://user-images.githubusercontent.com/62317785/80054170-bc35bf80-8548-11ea-91a2-672e737a5957.PNG)
+
+kedua, Update file app.component.ts.
+
+![a10](https://user-images.githubusercontent.com/62317785/80054279-fd2dd400-8548-11ea-9e27-2c558230f11f.PNG)
+
+Jalankan aplikasi Angular dan periksa apakah data alamat yang disediakan oleh API Codeigniter sudah tesedia dengan memeriksa Network pada Browser.
+
+![a11](https://user-images.githubusercontent.com/62317785/80054401-585fc680-8549-11ea-84bb-3228878fb7b4.PNG)
+Gambar di atas adalah respon data yang dihasilkan oleh fungsi getData(). Selanjutnya, kita akan tampilkan hasil tersebut pada User Interface daftar alamat yang sudah dibuat sebelumnya.
+
+Ketiga, update file app.component.html sehingga seperti pada kode berikut:
+
+![a12](https://user-images.githubusercontent.com/62317785/80054479-93fa9080-8549-11ea-9829-1b96edbebe07.PNG)
+
+Kode *ngFor="let item of dataAlamat" yang ada pada tag list-item akan melakukan perulangan sepanjang data dataAlamat yang merupakan hasil dari pembacaan data pada server. Coba lakukan penambahan data pada server, maka secara otomatis data akan tampil pada list yang sudah dibuat.
+
+![a13](https://user-images.githubusercontent.com/62317785/80054539-b8566d00-8549-11ea-916f-bedb78b03749.png)
+
+Gambar di atas merupakan contoh tampilan data yang berhasil diambil dari server.
+
+**15. Menambahkan Data Baru**
+
+Pertama, buka kembali file api.service.ts dan sesuaikan kode sehingga menjadi seperti dibawah ini:
+
+![a14](https://user-images.githubusercontent.com/62317785/80054672-20a54e80-854a-11ea-8717-cfe8342db914.PNG)
+
+Fungsi simpan(data) akan mengirimkan data ke server dengan metode POST. Data tersebut akan diterima oleh aplikasi API Codeigniter melalui fungsi data_post() pada Class Api.php.
+
+Kedua, buka file tambah-alamat.component.ts. Sesuaikan kode terhadap penambahan kode berikut:
+
+![a15](https://user-images.githubusercontent.com/62317785/80054742-51858380-854a-11ea-8740-f77dc049a5a0.PNG)
+
+ApiService digunakan untuk mengakses service yang menghubungkan aplikasi Angular dengan API Codeigniter yang terapat pada server. MatDialogRef digunakan untuk menutup dialog setelah data berhasil disimpan oleh fungsi simpan(data).
+
+Parameter data pada fungsi simpan() diperoleh dari trigger tombol yang terdapat pada tambah-alamat.component.html. Parameter data tersebut merupakan objek yang berisi data-data formulir yang diisi oleh pengguna.
+
+Ketiga, buka file tambah-alamat.component.html dan sesuaikan sehigga kode menjadi seperti berikut ini:
+![a16](https://user-images.githubusercontent.com/62317785/80054948-bb059200-854a-11ea-943c-96b90345b31e.PNG)
+
+Pada contoh ini, kita menggunakan [(ngModel)] untuk mengambil data input. Ada cara lain yakni menggunakan FormBuilder tapi hal itu akan kita gunakan untuk mengelola data dalam bentuk file (akan dibahas dalam cookbook lainnya).
+
+Trigger penyimpanan diletakkan pada tombol pada saat di klik yakni dengan menjalankan fungsi simpan(data).
+
+Keempat, tambahkan modul Form pada app.module.ts. Buka file tersebut dan sesuaikan kode dengan tambahan berikut:
+
+ ...
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+...
+.
+.
+.
+@NgModule({
+  ...
+  imports: [
+    ...
+    FormsModule,
+    ...
+  ],
+  ...
+})
+export class AppModule { }
+
+Membuat List Daftar Alamat Otomatis Diperbarui
+Setelah dialog penambahan data ditampilkan dan pengguna sudah mengisi data lalu menyimpannya, dialog akan ditutup otomatis oleh perintah this.dialogRef.close(true); yang ada pada langkah ke-2. Tapi setelah dialog tertutup data baru tersebut belum masuk ke daftar alamat. Untuk membuat data secara otomatis diperbarui ketika terdapat pembaruan data, buka file app.component.ts dan sesuaikan kode menjadi seperti dibawah ini:
+
+![a17](https://user-images.githubusercontent.com/62317785/80055115-1e8fbf80-854b-11ea-9a0a-a11e1ca2e2f8.PNG)
+
+**16. Menampilkan Data**
+Tahap ini kita akan menampilkan detail data yang tersimpan. Pada tahap sebelumnya kita sudah membuat dialog untuk menampilkan data. Kita akan melakukan modifikasi kode agar data yang ditampilkan merupakan data yang sebenarnya. Ikuti langkah berikut:
+
+Pertama, sesuaiakan trigger pada tombol yang membuka dialog detail data pada file app.component.html.
+![a18](https://user-images.githubusercontent.com/62317785/80055223-61ea2e00-854b-11ea-84ee-1411d3f0f601.PNG)
+Membuka detail alamat dieksekusi oleh perintah (click)="detailAlamat(item)". Parameter item merupakan object yang didalamnya terdapat data-data alamat (nama, email, hp, dll).
+
+Kedua, buka file app.component.ts dan sesuaikan kode dengan kode berikut:
+![a19](https://user-images.githubusercontent.com/62317785/80055330-9c53cb00-854b-11ea-9b73-e32ed0660018.PNG)
+
+Atribut data:item pada object dialogRef akan mengirimkan data item ke komponen dialog detail data.
+
+Ketiga, buka file detail-alamat.component.ts dan sesuaikan kode menjadi seperti berikut:
+![a20](https://user-images.githubusercontent.com/62317785/80055440-d755fe80-854b-11ea-9fc0-751c9de0895a.PNG)
+Object data : any merupakan variabel yang dapat dibaca pada komponen HTML.
+
+Keempat, buka file detail-alamat.component.html dan sesuaikan kode menjadi seperti berikut ini:
+![a21](https://user-images.githubusercontent.com/62317785/80055503-fc4a7180-854b-11ea-86ec-b0694f96ccbe.PNG)
+
+
+{{data.nama}} akan menampilkan variabel nama yang diperoleh dari list data. Nama atribut pada objek data merupakan nama atribut yang ada pada database.
+
+**17. Memperbarui Data**
+Untuk memperbarui data, kita akan menggunakan desain UI yang sama dengan fungsi penambahan data. Kita akan melakukan modifikasi pada file tambah-alamat.component.ts sehingga dapat berfungsi juga untuk melakukan pembaruan data. Lakukan langkah berikut:
+
+Pertama, buka file app.component.html dan pastikan tombol Edit Data sudah memuat perintah untuk membuka dialog, dilengkapi dengan parameter item (editAlamat(item)).
+
+![a22](https://user-images.githubusercontent.com/62317785/80055611-429fd080-854c-11ea-9d00-a4532a565745.PNG)
+Kedua, sesuaikan kode pada app.component.ts sehingga fungsi untuk menampilkan dialog formulir menjadi seperti berikut:
+
+![a23](https://user-images.githubusercontent.com/62317785/80055645-5e0adb80-854c-11ea-80e2-760d0b94002f.PNG)
+
+Parameter data akan dikirimkan ke dialog sebagai data masukan yang ditampilkan pada formulir. Proses ini mirip dengan prosedur untuk menampilkan detail data yang sudah dibahas pada bagian sebelum ini.
+
+Ketiga, sesuaikan file tambah-alamat.component.ts menjadi seperti di bawah ini:
+
+![a24](https://user-images.githubusercontent.com/62317785/80055769-b641dd80-854c-11ea-85f4-a12400619428.PNG)
+
+Variabel data akan diisi oleh data detail alamat jika nilai variabel itemData bernilai null. Kita juga perlu melakukan modifikasi juga terhadap file app.component.ts untuk fungsi buatAlamat() agar fungsi simpan(data) memiliki dua fungsi yakni menambahkan data baru atau memperbarui data yang sudah ada. Sesuaikan kode pada app.component.ts menjadi seperti berikut ini:
+
+![a25](https://user-images.githubusercontent.com/62317785/80055809-da9dba00-854c-11ea-930d-3bdd2bddf13c.PNG)
+
+Kondisional if(data.id == undefined) pada fungsi simpan(data) adalah untuk membedakan fungsu tambah baru atau pembaruan data. Jika variabel data tidak memiliki atribut id maka berarti formulir tersebut adalah formulir baru. Oleh sebab itu perintah yang diberikan adalah perintah penambahan data baru.
+
+**18. Menghapus Data**
+Untuk menambahka fungsi penghapusan data, kita perlu untuk melakukan modifikasi pada app.component.ts. Sesuaikan kode sehigga menjadi seperti berikut:
+
+![a26](https://user-images.githubusercontent.com/62317785/80056004-57c92f00-854d-11ea-8448-e43f35a9abba.PNG)
+Pastikan perintah hapus pada tombol sudah dilengkapi dengan paramter id data.
+![a27](https://user-images.githubusercontent.com/62317785/80056013-5e57a680-854d-11ea-8c5f-e4f03aa3b1e8.PNG)
+
+Semua fungsi CRUD pada aplikasi Angular sudah tersedia. Tahap terakhir adalah mendistribusikan aplikasi Angular agar dapat dijalankan pada browser. Jalankan perintah berikut ini:
+ng build --base-href ./
+![a28](https://user-images.githubusercontent.com/62317785/80056180-d756fe00-854d-11ea-8261-b51cf801427b.PNG)
+
