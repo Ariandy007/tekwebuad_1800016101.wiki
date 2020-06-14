@@ -1,4 +1,4 @@
-modul 4
+******modul 4******
 
 Input Form
 Input dalam pemrograman Web dapat dilakukan melalui form dalam halaman HTML.
@@ -39,4 +39,20 @@ ini adalah kode php yang akan di tulis
 ![444](https://user-images.githubusercontent.com/62317785/84586034-e6687700-ae3f-11ea-9800-234371a1906d.PNG)
 ![555](https://user-images.githubusercontent.com/62317785/84586063-2cbdd600-ae40-11ea-8521-ea623087062a.PNG)
 
+3. Setelah Menulis kode html dan php , masukan kode ke dalam htdoc.
 
+![777](https://user-images.githubusercontent.com/62317785/84586712-0bf77f80-ae44-11ea-9049-041d54237883.PNG)
+
+4. Jalankan file php di webbrowser
+
+![888](https://user-images.githubusercontent.com/62317785/84586850-e6b74100-ae44-11ea-97eb-6b7e96cc359e.PNG)
+
+5. Masukan data yang akan di inputkan
+
+6. Setelah itu klik kirim 
+
+7. Tampilan akan Pindah ke halaman berikutnya
+
+![999](https://user-images.githubusercontent.com/62317785/84586956-92609100-ae45-11ea-99dc-0634a8cbb0f5.PNG)
+
+8. Selesai.
