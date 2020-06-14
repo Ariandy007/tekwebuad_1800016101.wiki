@@ -61,7 +61,7 @@ ini adalah kode php yang akan di tulis
 
 ## LATIHAN 2
 
-### 1. Menulikan Kode html
+### 1. Menuliskan Kode html
 
 ini adalah kode html:
 
