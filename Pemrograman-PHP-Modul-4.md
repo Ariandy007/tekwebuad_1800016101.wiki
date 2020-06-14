@@ -80,7 +80,7 @@ ini adalah kode php
 
 ### 4. Jalankan file PHP di webbrowser 
 
-[125](https://user-images.githubusercontent.com/62317785/84587817-a1970d00-ae4c-11ea-9f4b-d790c5f60ff5.PNG)
+![125](https://user-images.githubusercontent.com/62317785/84587817-a1970d00-ae4c-11ea-9f4b-d790c5f60ff5.PNG)
 
 ### 5. Masukan data yang akan di input
 
