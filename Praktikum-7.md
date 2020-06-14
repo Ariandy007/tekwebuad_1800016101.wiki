@@ -21,7 +21,12 @@ dan $_POST. Tuliskan kode PHP berikut ini
 
 **LATIHAN 1**
 
-1. Menulis kode html
+
+1. jalankan xampp
+
+![666](https://user-images.githubusercontent.com/62317785/84586101-7b6b7000-ae40-11ea-80cb-ee50d9740bcf.PNG)
+
+2. Menulis kode html
 
 ini adalah kode html yang akan di tulis
 
@@ -32,4 +37,6 @@ ini adalah kode html yang akan di tulis
 ini adalah kode php yang akan di tulis
 
 ![444](https://user-images.githubusercontent.com/62317785/84586034-e6687700-ae3f-11ea-9800-234371a1906d.PNG)
+![555](https://user-images.githubusercontent.com/62317785/84586063-2cbdd600-ae40-11ea-8521-ea623087062a.PNG)
+
 
