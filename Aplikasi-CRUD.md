@@ -40,7 +40,7 @@ Tahap ini adalah untuk melakukan edit data pada database. File yang akan kita bu
 
 Link untuk menuju halaman edit adalah pada file index.php dimana disana pada tabel kolom Opsi ada Link edit dan hapus. Dimana untuk Link edit yang di klik Anda akan mendapatkan Link seperti <a href=”edit.php?id=12″>Edit</a> dimana id ini adalah data dari user_id. J
 
-Oke, dibuat file edit.php dan paste script di bawah ini
+Oke, dibuat file edit.phppa dan script di bawah ini
 
 ![7](https://user-images.githubusercontent.com/62317785/87621954-3773cf80-c74c-11ea-9e8e-ae75e61241fc.PNG)
 
