@@ -2,7 +2,7 @@
 
 ## Buat Database dan Tabel
 
-Pertama-tama, saya membuat database dan tabel. Untuk contoh artikel ini, saya akan membuat database bernama test. saya akan membuat tabel bernama newsdi dalam database test.
+Pertama-tama, saya membuat database dan tabel. Untuk contoh artikel ini, saya akan membuat database bernama test. saya akan membuat tabel bernama tekweb dalam database test.
 
 ![1a](https://user-images.githubusercontent.com/62317785/88665078-41acab00-d108-11ea-94ca-67725fc8ef54.PNG)
 ![1c](https://user-images.githubusercontent.com/62317785/88665333-a7009c00-d108-11ea-9b8d-71292056a9b1.PNG)
