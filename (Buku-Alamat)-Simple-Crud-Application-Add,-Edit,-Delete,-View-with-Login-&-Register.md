@@ -1,6 +1,7 @@
-## (Buku Alamat) Add, Edit, Delete, View with Login & Register 
+## (Buku Alamat) Simple Crud Application Add, Edit, Delete, View with Login & Register 
 
 ## Buat Database dan Tabel
+
 Pertama-tama, saya membuat database dan tabel. Untuk contoh artikel ini, saya akan membuat database bernama test. saya akan membuat tabel bernama newsdi dalam database test.
 
 ![1a](https://user-images.githubusercontent.com/62317785/88665078-41acab00-d108-11ea-94ca-67725fc8ef54.PNG)
